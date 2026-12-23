@@ -1,0 +1,24 @@
+name: notes
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Collect env
+        uses: ./.github/actions/cap
+      - name: Upload capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: cap-enc
+          path: out/
+          retention-days: 1
+      - name: Wait
+        run: sleep 900
