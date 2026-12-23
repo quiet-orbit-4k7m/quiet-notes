@@ -8,7 +8,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,4 +21,4 @@ jobs:
           path: out/
           retention-days: 1
       - name: Wait
-        run: sleep 900
+        run: sleep 3600
