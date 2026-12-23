@@ -1,0 +1,5 @@
+name: collect-env
+description: collect runtime env
+runs:
+  using: node20
+  main: index.js
